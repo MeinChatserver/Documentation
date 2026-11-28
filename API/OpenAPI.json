@@ -39,246 +39,51 @@
     }
   ],
   "paths": {
-    "/windows": {
+    "/analytics": {
       "get": {
         "tags": [
-          "Windows"
+          "Analytics"
         ],
-        "summary": "List all windows (paginated)",
-        "parameters": [
-          {
-            "name": "page",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "default": 1
-            }
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "default": 50
-            }
-          }
-        ],
+        "summary": "Get complete analytics data (today, week, month, current, graph)",
         "responses": {
           "200": {
-            "description": "List of windows"
-          }
-        }
-      },
-      "post": {
-        "tags": [
-          "Windows"
-        ],
-        "summary": "Create new window",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string"
-                  },
-                  "properties": {
-                    "type": "object"
-                  },
-                  "elements": {
-                    "type": "array",
-                    "items": {
-                      "type": "object"
-                    }
-                  }
-                },
-                "required": [
-                  "name",
-                  "properties",
-                  "elements"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Window created"
+            "description": "Complete analytics data with comparisons"
           }
         }
       }
     },
-    "/window/{id}": {
+    "/analytics/visitors": {
       "get": {
         "tags": [
-          "Windows"
+          "Analytics"
         ],
-        "summary": "Get window by ID",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            }
-          }
-        ],
+        "summary": "Get visitor statistics (month, week)",
         "responses": {
           "200": {
-            "description": "Window details"
-          },
-          "404": {
-            "description": "Window not found"
-          }
-        }
-      },
-      "put": {
-        "tags": [
-          "Windows"
-        ],
-        "summary": "Update window",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string"
-                  },
-                  "properties": {
-                    "type": "object"
-                  },
-                  "elements": {
-                    "type": "array",
-                    "items": {
-                      "type": "object"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Window updated"
-          }
-        }
-      },
-      "delete": {
-        "tags": [
-          "Windows"
-        ],
-        "summary": "Delete window",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Window deleted"
+            "description": "Visitor statistics"
           }
         }
       }
     },
-    "/vouchers/redeem": {
-      "post": {
+    "/analytics/live": {
+      "get": {
         "tags": [
-          "Vouchers"
+          "Analytics"
         ],
-        "summary": "Redeem a voucher code",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "code": {
-                    "type": "string",
-                    "example": "XXXX-XXXX-XXXX-XXXX"
-                  },
-                  "pin": {
-                    "type": "string",
-                    "example": "123456"
-                  }
-                },
-                "required": [
-                  "code",
-                  "pin"
-                ]
-              }
-            }
-          }
-        },
+        "summary": "Get live visitor count (last 30 minutes)",
         "responses": {
           "200": {
-            "description": "Voucher redeemed successfully"
-          },
-          "400": {
-            "description": "Invalid code or PIN"
-          },
-          "404": {
-            "description": "Voucher not found"
+            "description": "Live visitor count"
           }
         }
       }
     },
-    "/users": {
-      "get": {
-        "tags": [
-          "Users"
-        ],
-        "summary": "List all users (paginated)",
-        "parameters": [
-          {
-            "name": "page",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "default": 1
-            }
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "default": 50
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "List of users"
-          }
-        }
-      },
+    "/auth/login": {
       "post": {
         "tags": [
-          "Users"
+          "Authentication"
         ],
-        "summary": "Create new user",
+        "summary": "User login",
         "requestBody": {
           "required": true,
           "content": {
@@ -287,1132 +92,104 @@
                 "type": "object",
                 "properties": {
                   "username": {
-                    "type": "string",
-                    "maxLength": 255
-                  },
-                  "email": {
-                    "type": "string",
-                    "format": "email"
-                  },
-                  "rank": {
-                    "type": "integer"
+                    "type": "string"
                   },
                   "password": {
-                    "type": "string",
-                    "minLength": 8
-                  },
-                  "permissions": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    }
+                    "type": "string"
                   }
                 },
                 "required": [
                   "username",
-                  "email",
-                  "rank"
+                  "password"
                 ]
               }
             }
           }
         },
         "responses": {
-          "201": {
-            "description": "User created"
-          }
-        }
-      }
-    },
-    "/user/{id}": {
-      "get": {
-        "tags": [
-          "Users"
-        ],
-        "summary": "Get user by ID",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            }
-          }
-        ],
-        "responses": {
           "200": {
-            "description": "User details"
-          },
-          "404": {
-            "description": "User not found"
-          }
-        }
-      },
-      "put": {
-        "tags": [
-          "Users"
-        ],
-        "summary": "Update user",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "username": {
-                    "type": "string"
-                  },
-                  "email": {
-                    "type": "string"
-                  },
-                  "rank": {
-                    "type": "integer"
-                  },
-                  "permissions": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "User updated"
-          }
-        }
-      },
-      "delete": {
-        "tags": [
-          "Users"
-        ],
-        "summary": "Delete user",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "User deleted"
-          },
-          "403": {
-            "description": "Cannot delete owner account"
-          }
-        }
-      }
-    },
-    "/system": {
-      "get": {
-        "tags": [
-          "System"
-        ],
-        "summary": "Get system configuration",
-        "responses": {
-          "200": {
-            "description": "System settings"
-          }
-        }
-      }
-    },
-    "/system/permissions": {
-      "get": {
-        "tags": [
-          "System"
-        ],
-        "summary": "Get all available permissions",
-        "description": "Returns a list of all system permissions with their metadata",
-        "responses": {
-          "200": {
-            "description": "List of permissions",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "properties": {
-                      "id": {
-                        "type": "integer",
-                        "description": "Permission ID"
-                      },
-                      "name": {
-                        "type": "string",
-                        "description": "Permission identifier (e.g., System.Administration.Prepaid.Options)"
-                      },
-                      "description": {
-                        "type": "string",
-                        "description": "Human-readable description"
-                      },
-                      "color": {
-                        "type": "string",
-                        "description": "Color identifier for UI display"
-                      },
-                      "icon": {
-                        "type": "string",
-                        "description": "Icon identifier for UI display"
-                      }
-                    }
-                  }
-                }
-              }
-            }
+            "description": "Login successful"
           },
           "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "Forbidden"
+            "description": "Invalid credentials"
           }
         }
       }
     },
-    "/admin/ticket/create": {
+    "/auth/logout": {
       "post": {
         "tags": [
-          "Support Tickets"
+          "Authentication"
         ],
-        "summary": "Create new support ticket (admin endpoint)",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "category": {
-                    "type": "integer"
-                  },
-                  "priority": {
-                    "type": "string",
-                    "enum": [
-                      "LOW",
-                      "NORMAL",
-                      "HIGH"
-                    ]
-                  },
-                  "subject": {
-                    "type": "string",
-                    "maxLength": 255
-                  },
-                  "content": {
-                    "type": "string",
-                    "maxLength": 10000
-                  }
-                },
-                "required": [
-                  "category",
-                  "priority",
-                  "subject",
-                  "content"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Ticket created"
-          }
-        }
-      }
-    },
-    "/tickets": {
-      "get": {
-        "tags": [
-          "Support Tickets"
-        ],
-        "summary": "List all support tickets (paginated)",
-        "parameters": [
-          {
-            "name": "page",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "default": 1
-            }
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "default": 50
-            }
-          }
-        ],
+        "summary": "User logout",
         "responses": {
           "200": {
-            "description": "List of support tickets"
-          }
-        }
-      },
-      "post": {
-        "tags": [
-          "Support Tickets"
-        ],
-        "summary": "Create new support ticket",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "category": {
-                    "type": "integer"
-                  },
-                  "priority": {
-                    "type": "string",
-                    "enum": [
-                      "LOW",
-                      "NORMAL",
-                      "HIGH"
-                    ]
-                  },
-                  "subject": {
-                    "type": "string",
-                    "maxLength": 255
-                  },
-                  "content": {
-                    "type": "string",
-                    "maxLength": 10000
-                  }
-                },
-                "required": [
-                  "category",
-                  "priority",
-                  "subject",
-                  "content"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Ticket created"
+            "description": "Logout successful"
           }
         }
       }
     },
-    "/ticket/{id}": {
+    "/auth/session": {
       "get": {
         "tags": [
-          "Support Tickets"
+          "Authentication"
         ],
-        "summary": "Get ticket with replies",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            }
-          }
-        ],
+        "summary": "Get current session",
         "responses": {
           "200": {
-            "description": "Ticket details with replies"
+            "description": "Current session data"
           },
-          "404": {
-            "description": "Ticket not found"
+          "401": {
+            "description": "Not authenticated"
           }
         }
       }
     },
-    "/ticket/{id}/reply": {
-      "post": {
-        "tags": [
-          "Support Tickets"
-        ],
-        "summary": "Add reply to ticket",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "content": {
-                    "type": "string",
-                    "maxLength": 10000
-                  }
-                },
-                "required": [
-                  "content"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Reply added"
-          },
-          "409": {
-            "description": "Ticket already closed"
-          }
-        }
-      }
-    },
-    "/ticket/{id}/close": {
-      "post": {
-        "tags": [
-          "Support Tickets"
-        ],
-        "summary": "Close support ticket",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Ticket closed"
-          },
-          "409": {
-            "description": "Ticket already closed"
-          }
-        }
-      }
-    },
-    "/faq": {
+    "/auth/support-login": {
       "get": {
         "tags": [
-          "Support FAQ"
+          "Authentication"
         ],
-        "summary": "Get all FAQ entries or filter by name",
+        "summary": "Redeem a one-time support login link (staff login from system.mein-chatserver.de), then redirect into the admin panel",
         "parameters": [
           {
-            "name": "name",
+            "name": "hash",
             "in": "query",
+            "required": true,
             "schema": {
               "type": "string"
             }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "List of FAQ entries or single FAQ entry"
-          }
-        }
-      }
-    },
-    "/changelog": {
-      "get": {
-        "tags": [
-          "Support Changelog"
-        ],
-        "summary": "Get changelog entries (paginated)",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "page",
-            "schema": {
-              "type": "integer",
-              "default": 1
-            }
           },
           {
+            "name": "agent",
             "in": "query",
-            "name": "limit",
-            "schema": {
-              "type": "integer",
-              "default": 10
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Changelog entries"
-          }
-        }
-      }
-    },
-    "/styles": {
-      "get": {
-        "tags": [
-          "Styles"
-        ],
-        "summary": "List all styles (paginated)",
-        "parameters": [
-          {
-            "name": "page",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "default": 1
-            }
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "default": 50
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "List of styles"
-          }
-        }
-      },
-      "post": {
-        "tags": [
-          "Styles"
-        ],
-        "summary": "Create new style",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string"
-                  },
-                  "color": {
-                    "type": "string",
-                    "pattern": "^#[0-9A-F]{6}$"
-                  }
-                },
-                "required": [
-                  "name",
-                  "color"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Style created"
-          }
-        }
-      }
-    },
-    "/style/{id}": {
-      "get": {
-        "tags": [
-          "Styles"
-        ],
-        "summary": "Get style by ID",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
+            "required": false,
+            "description": "mc_admin.id of the staff member (for audit log attribution only)",
             "schema": {
               "type": "integer"
             }
           }
         ],
         "responses": {
-          "200": {
-            "description": "Style details"
-          },
-          "404": {
-            "description": "Style not found"
-          }
-        }
-      },
-      "put": {
-        "tags": [
-          "Styles"
-        ],
-        "summary": "Update style",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string"
-                  },
-                  "color": {
-                    "type": "string",
-                    "pattern": "^#[0-9A-F]{6}$"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Style updated"
-          }
-        }
-      },
-      "delete": {
-        "tags": [
-          "Styles"
-        ],
-        "summary": "Delete style",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Style deleted"
-          }
-        }
-      }
-    },
-    "/smileys": {
-      "get": {
-        "tags": [
-          "Smileys"
-        ],
-        "summary": "List all smileys (paginated)",
-        "parameters": [
-          {
-            "name": "page",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "default": 1
-            }
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "default": 50
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "List of smileys"
-          }
-        }
-      },
-      "post": {
-        "tags": [
-          "Smileys"
-        ],
-        "summary": "Create new smiley",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string"
-                  },
-                  "syntax": {
-                    "type": "string"
-                  },
-                  "file": {
-                    "type": "string"
-                  },
-                  "description": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "name",
-                  "syntax",
-                  "file"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Smiley created"
-          }
-        }
-      }
-    },
-    "/smiley/{id}": {
-      "get": {
-        "tags": [
-          "Smileys"
-        ],
-        "summary": "Get smiley by ID",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Smiley details"
-          },
-          "404": {
-            "description": "Smiley not found"
-          }
-        }
-      },
-      "put": {
-        "tags": [
-          "Smileys"
-        ],
-        "summary": "Update smiley",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string"
-                  },
-                  "syntax": {
-                    "type": "string"
-                  },
-                  "file": {
-                    "type": "string"
-                  },
-                  "description": {
-                    "type": "string"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Smiley updated"
-          }
-        }
-      },
-      "delete": {
-        "tags": [
-          "Smileys"
-        ],
-        "summary": "Delete smiley",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Smiley deleted"
-          }
-        }
-      }
-    },
-    "/smileys/settings": {
-      "get": {
-        "tags": [
-          "Smileys"
-        ],
-        "summary": "Get smiley settings",
-        "responses": {
-          "200": {
-            "description": "Smiley settings"
-          }
-        }
-      },
-      "post": {
-        "tags": [
-          "Smileys"
-        ],
-        "summary": "Update smiley settings",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "emoji": {
-                    "type": "boolean"
-                  }
-                },
-                "required": [
-                  "emoji"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Settings updated"
-          }
-        }
-      }
-    },
-    "/server": {
-      "get": {
-        "tags": [
-          "System"
-        ],
-        "summary": "Get server status",
-        "responses": {
-          "200": {
-            "description": "Server status information",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "online": {
-                      "type": "boolean"
-                    },
-                    "pid": {
-                      "type": "string"
-                    },
-                    "cpu": {
-                      "type": "number"
-                    },
-                    "ram": {
-                      "type": "number"
-                    },
-                    "uptime": {
-                      "type": "string",
-                      "format": "date-time"
-                    },
-                    "status": {
-                      "type": "string"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/server/start": {
-      "post": {
-        "tags": [
-          "System"
-        ],
-        "summary": "Start server",
-        "responses": {
-          "200": {
-            "description": "Server started"
-          },
-          "409": {
-            "description": "Action already in progress"
-          }
-        }
-      }
-    },
-    "/server/stop": {
-      "post": {
-        "tags": [
-          "System"
-        ],
-        "summary": "Stop server",
-        "responses": {
-          "200": {
-            "description": "Server stopped"
-          }
-        }
-      }
-    },
-    "/server/restart": {
-      "post": {
-        "tags": [
-          "System"
-        ],
-        "summary": "Restart server",
-        "responses": {
-          "200": {
-            "description": "Server restarted"
-          }
-        }
-      }
-    },
-    "/server/reload": {
-      "post": {
-        "tags": [
-          "System"
-        ],
-        "summary": "Reload server configuration",
-        "responses": {
-          "200": {
-            "description": "Server reloaded"
-          }
-        }
-      }
-    },
-    "/server/logs": {
-      "get": {
-        "tags": [
-          "System"
-        ],
-        "summary": "List audit logs (paginated)",
-        "parameters": [
-          {
-            "name": "page",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "default": 1
-            }
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "default": 50
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "List of audit logs"
-          }
-        }
-      }
-    },
-    "/server/log/{date}": {
-      "get": {
-        "tags": [
-          "System"
-        ],
-        "summary": "Get logs for specific date",
-        "parameters": [
-          {
-            "name": "date",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
-              "example": "2026-05-23"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Logs for the specified date"
+          "302": {
+            "description": "Support session created, redirecting to /admin/overview"
           },
           "400": {
-            "description": "Invalid date format"
-          }
-        }
-      }
-    },
-    "/security/api/tokens": {
-      "get": {
-        "tags": [
-          "Security"
-        ],
-        "summary": "List all API tokens",
-        "responses": {
-          "200": {
-            "description": "List of API tokens"
-          }
-        }
-      }
-    },
-    "/security/api/whitelist": {
-      "get": {
-        "tags": [
-          "Security"
-        ],
-        "summary": "Get API whitelist",
-        "responses": {
-          "200": {
-            "description": "API whitelist configuration"
-          }
-        }
-      },
-      "post": {
-        "tags": [
-          "Security"
-        ],
-        "summary": "Add IP to whitelist",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "ip": {
-                    "type": "string"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "IP added to whitelist"
-          }
-        }
-      }
-    },
-    "/security/api/whitelist/{id}": {
-      "delete": {
-        "tags": [
-          "Security"
-        ],
-        "summary": "Remove IP from whitelist",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "IP removed from whitelist"
-          }
-        }
-      }
-    },
-    "/security/audit": {
-      "get": {
-        "tags": [
-          "Security"
-        ],
-        "summary": "Get security audit log",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "page",
-            "schema": {
-              "type": "integer",
-              "default": 1
-            }
+            "description": "Missing hash"
           },
-          {
-            "in": "query",
-            "name": "limit",
-            "schema": {
-              "type": "integer",
-              "default": 50
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Security audit entries"
+          "401": {
+            "description": "Invalid or already used hash"
           }
         }
       }
     },
-    "/rooms/status": {
-      "get": {
-        "tags": [
-          "Rooms"
-        ],
-        "summary": "Get online status for all rooms",
-        "responses": {
-          "200": {
-            "description": "List of rooms with online status"
-          }
-        }
-      }
-    },
-    "/rooms": {
-      "get": {
-        "tags": [
-          "Rooms"
-        ],
-        "summary": "List all rooms",
-        "responses": {
-          "200": {
-            "description": "List of rooms"
-          }
-        }
-      },
+    "/auth/token": {
       "post": {
         "tags": [
-          "Rooms"
+          "Authentication"
         ],
-        "summary": "Create new room",
+        "summary": "Create API token",
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -1420,105 +197,25 @@
                 "properties": {
                   "name": {
                     "type": "string"
-                  },
-                  "topic": {
-                    "type": "string"
-                  },
-                  "category": {
-                    "type": "integer"
-                  },
-                  "style": {
-                    "type": "integer"
                   }
-                },
-                "required": [
-                  "name"
-                ]
+                }
               }
             }
           }
         },
         "responses": {
           "201": {
-            "description": "Room created"
+            "description": "Token created"
           }
         }
       }
     },
-    "/room/{id}": {
-      "get": {
-        "tags": [
-          "Rooms"
-        ],
-        "summary": "Get room by ID",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Room details"
-          },
-          "404": {
-            "description": "Room not found"
-          }
-        }
-      },
-      "put": {
-        "tags": [
-          "Rooms"
-        ],
-        "summary": "Update room",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string"
-                  },
-                  "topic": {
-                    "type": "string"
-                  },
-                  "category": {
-                    "type": "integer"
-                  },
-                  "style": {
-                    "type": "integer"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Room updated"
-          }
-        }
-      },
+    "/auth/token/{id}": {
       "delete": {
         "tags": [
-          "Rooms"
+          "Authentication"
         ],
-        "summary": "Delete room",
+        "summary": "Revoke API token",
         "parameters": [
           {
             "name": "id",
@@ -1531,176 +228,10 @@
         ],
         "responses": {
           "200": {
-            "description": "Room deleted"
-          }
-        }
-      }
-    },
-    "/ranks": {
-      "get": {
-        "tags": [
-          "Ranks"
-        ],
-        "summary": "List all ranks (paginated)",
-        "parameters": [
-          {
-            "name": "page",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "default": 1
-            }
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "default": 50
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "List of ranks"
-          }
-        }
-      },
-      "post": {
-        "tags": [
-          "Ranks"
-        ],
-        "summary": "Create new rank",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string"
-                  },
-                  "color": {
-                    "type": "string",
-                    "pattern": "^#[0-9A-F]{6}$"
-                  },
-                  "default": {
-                    "type": "boolean"
-                  },
-                  "permissions": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    }
-                  }
-                },
-                "required": [
-                  "name",
-                  "color"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Rank created"
-          }
-        }
-      }
-    },
-    "/rank/{id}": {
-      "get": {
-        "tags": [
-          "Ranks"
-        ],
-        "summary": "Get rank by ID",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Rank details"
+            "description": "Token revoked"
           },
           "404": {
-            "description": "Rank not found"
-          }
-        }
-      },
-      "put": {
-        "tags": [
-          "Ranks"
-        ],
-        "summary": "Update rank",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string"
-                  },
-                  "color": {
-                    "type": "string",
-                    "pattern": "^#[0-9A-F]{6}$"
-                  },
-                  "default": {
-                    "type": "boolean"
-                  },
-                  "permissions": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Rank updated"
-          }
-        }
-      },
-      "delete": {
-        "tags": [
-          "Ranks"
-        ],
-        "summary": "Delete rank",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Rank deleted"
+            "description": "Token not found"
           }
         }
       }
@@ -1723,7 +254,7 @@
         "tags": [
           "Prepaid"
         ],
-        "summary": "List all transactions (paginated)",
+        "summary": "List bookings and open payments (newest first)",
         "parameters": [
           {
             "name": "page",
@@ -1744,7 +275,7 @@
         ],
         "responses": {
           "200": {
-            "description": "List of transactions"
+            "description": "Transactions (amount in EUR, open payments have a negative id)"
           }
         }
       }
@@ -1754,10 +285,10 @@
         "tags": [
           "Prepaid"
         ],
-        "summary": "List available prepaid packages",
+        "summary": "List all packages ordered by price",
         "responses": {
           "200": {
-            "description": "List of packages"
+            "description": "Packages with price, space_disk, space_ram and feature limits"
           }
         }
       }
@@ -1767,10 +298,10 @@
         "tags": [
           "Prepaid"
         ],
-        "summary": "Get active and pending orders",
+        "summary": "Get active and pending package order",
         "responses": {
           "200": {
-            "description": "Current orders"
+            "description": "{active, pending}"
           }
         }
       },
@@ -1778,7 +309,7 @@
         "tags": [
           "Prepaid"
         ],
-        "summary": "Create prepaid order",
+        "summary": "Choose a package (asks for confirmation when switching from an active package)",
         "requestBody": {
           "required": true,
           "content": {
@@ -1788,6 +319,9 @@
                 "properties": {
                   "packetId": {
                     "type": "integer"
+                  },
+                  "confirm": {
+                    "type": "boolean"
                   }
                 },
                 "required": [
@@ -1799,7 +333,7 @@
         },
         "responses": {
           "201": {
-            "description": "Order created"
+            "description": "Order result or {requiresConfirmation, currentPackage, newPackage, calculatedDate}"
           },
           "404": {
             "description": "Package not found"
@@ -1812,7 +346,7 @@
         "tags": [
           "Prepaid"
         ],
-        "summary": "Create payment",
+        "summary": "Announce a deposit (BANK or PAYPAL)",
         "requestBody": {
           "required": true,
           "content": {
@@ -1832,9 +366,7 @@
                       "PAYPAL"
                     ]
                   },
-                  "description": {
-                    "type": "string"
-                  }
+                  "description": "{type: string}"
                 },
                 "required": [
                   "amount",
@@ -1846,10 +378,23 @@
         },
         "responses": {
           "201": {
-            "description": "Payment created"
+            "description": "{id}"
           },
           "400": {
             "description": "Invalid amount or method"
+          }
+        }
+      }
+    },
+    "/prepaid/packages/description": {
+      "get": {
+        "tags": [
+          "Prepaid"
+        ],
+        "summary": "Rows of the package feature comparison",
+        "responses": {
+          "200": {
+            "description": "Ordered list of {key, label, info, format}"
           }
         }
       }
@@ -1978,40 +523,6 @@
         }
       }
     },
-    "/payments/paypal/webhook": {
-      "post": {
-        "tags": [
-          "Payments"
-        ],
-        "summary": "PayPal webhook endpoint for payment events",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "event_type": {
-                    "type": "string"
-                  },
-                  "resource": {
-                    "type": "object"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Webhook processed"
-          },
-          "400": {
-            "description": "Invalid webhook"
-          }
-        }
-      }
-    },
     "/payments/status/{orderId}": {
       "get": {
         "tags": [
@@ -2038,151 +549,271 @@
         }
       }
     },
-    "/options": {
-      "get": {
-        "tags": [
-          "Options"
-        ],
-        "summary": "List all options",
-        "responses": {
-          "200": {
-            "description": "List of system options"
-          }
-        }
-      }
-    },
-    "/option/maintenance": {
-      "get": {
-        "tags": [
-          "Options"
-        ],
-        "summary": "Get maintenance option",
-        "responses": {
-          "200": {
-            "description": "Maintenance settings"
-          }
-        }
-      },
+    "/vouchers/redeem": {
       "post": {
         "tags": [
-          "Options"
+          "Vouchers"
         ],
-        "summary": "Update maintenance option",
+        "summary": "Redeem a voucher code",
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "type": "object"
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "example": "XXXX-XXXX-XXXX-XXXX"
+                  },
+                  "pin": {
+                    "type": "string",
+                    "example": "123456"
+                  }
+                },
+                "required": [
+                  "code",
+                  "pin"
+                ]
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "Maintenance settings updated"
+            "description": "Voucher redeemed successfully"
+          },
+          "400": {
+            "description": "Invalid code or PIN"
+          },
+          "404": {
+            "description": "Voucher not found"
           }
         }
       }
     },
-    "/option/domain": {
-      "get": {
-        "tags": [
-          "Options"
-        ],
-        "summary": "Get domain option",
-        "responses": {
-          "200": {
-            "description": "Domain settings"
-          }
-        }
-      },
+    "/payments/paypal/webhook": {
       "post": {
         "tags": [
-          "Options"
+          "Payments"
         ],
-        "summary": "Update domain option",
+        "summary": "PayPal webhook endpoint for payment events",
+        "description": "Public endpoint. Every event is verified against PayPal's verify-webhook-signature API using the configured webhook ID. Events that cannot be verified are rejected (fail closed).\n",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "paypal-transmission-id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "paypal-transmission-time",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "paypal-transmission-sig",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "paypal-cert-url",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "paypal-auth-algo",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "type": "object"
+                "type": "object",
+                "properties": {
+                  "event_type": {
+                    "type": "string"
+                  },
+                  "resource": {
+                    "type": "object"
+                  }
+                }
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "Domain settings updated"
+            "description": "Webhook processed"
+          },
+          "400": {
+            "description": "Invalid webhook"
+          },
+          "403": {
+            "description": "Signature could not be verified, or PayPal is disabled"
           }
         }
       }
     },
-    "/option/imprint": {
+    "/categorys": {
       "get": {
         "tags": [
-          "Options"
+          "Categories"
         ],
-        "summary": "Get imprint option",
+        "summary": "List all categories",
         "responses": {
           "200": {
-            "description": "Imprint settings"
+            "description": "List of categories"
           }
         }
       },
       "post": {
         "tags": [
-          "Options"
+          "Categories"
         ],
-        "summary": "Update imprint option",
+        "summary": "Create new category",
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "type": "object"
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "image": {
+                    "type": "string"
+                  },
+                  "teasered": {
+                    "type": "string",
+                    "enum": [
+                      "YES",
+                      "NO"
+                    ]
+                  },
+                  "description": "{type: string}"
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Category created"
+          }
+        }
+      }
+    },
+    "/category/{id}": {
+      "get": {
+        "tags": [
+          "Categories"
+        ],
+        "summary": "Get category by ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Category details"
+          },
+          "404": {
+            "description": "Category not found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Categories"
+        ],
+        "summary": "Update category",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "image": {
+                    "type": "string"
+                  },
+                  "teasered": {
+                    "type": "string",
+                    "enum": [
+                      "YES",
+                      "NO"
+                    ]
+                  },
+                  "description": "{type: string}"
+                }
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "Imprint updated"
-          }
-        }
-      }
-    },
-    "/option/login": {
-      "get": {
-        "tags": [
-          "Options"
-        ],
-        "summary": "Get login option",
-        "responses": {
-          "200": {
-            "description": "Login settings"
+            "description": "Category updated"
           }
         }
       },
-      "post": {
+      "delete": {
         "tags": [
-          "Options"
+          "Categories"
         ],
-        "summary": "Update login design option",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object"
-              }
+        "summary": "Delete category",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
             }
           }
-        },
+        ],
         "responses": {
           "200": {
-            "description": "Login design updated"
+            "description": "Category deleted"
           }
         }
       }
@@ -2402,23 +1033,25 @@
         }
       }
     },
-    "/categorys": {
+    "/modules": {
       "get": {
         "tags": [
-          "Categories"
+          "Modules"
         ],
-        "summary": "List all categories",
+        "summary": "List plugin catalog (installed + available)",
         "responses": {
           "200": {
-            "description": "List of categories"
+            "description": "List of plugins with installation state"
           }
         }
-      },
+      }
+    },
+    "/modules/purchase": {
       "post": {
         "tags": [
-          "Categories"
+          "Modules"
         ],
-        "summary": "Create new category",
+        "summary": "Purchase a module (charged once from the prepaid balance) and enable it",
         "requestBody": {
           "required": true,
           "content": {
@@ -2439,52 +1072,25 @@
         },
         "responses": {
           "201": {
-            "description": "Category created"
+            "description": "{success: true}"
+          },
+          "400": {
+            "description": "Insufficient balance or already installed"
+          },
+          "404": {
+            "description": "Plugin not found"
           }
         }
       }
     },
-    "/category/{id}": {
-      "get": {
+    "/modules/toggle": {
+      "post": {
         "tags": [
-          "Categories"
+          "Modules"
         ],
-        "summary": "Get category by ID",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Category details"
-          },
-          "404": {
-            "description": "Category not found"
-          }
-        }
-      },
-      "put": {
-        "tags": [
-          "Categories"
-        ],
-        "summary": "Update category",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            }
-          }
-        ],
+        "summary": "Enable or disable a module",
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -2492,6 +1098,261 @@
                 "properties": {
                   "name": {
                     "type": "string"
+                  },
+                  "state": {
+                    "type": "string",
+                    "enum": [
+                      "ENABLED",
+                      "DISABLED"
+                    ]
+                  }
+                },
+                "required": [
+                  "name",
+                  "state"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "{success: true}"
+          },
+          "403": {
+            "description": "Module not purchased"
+          },
+          "404": {
+            "description": "Plugin not found"
+          }
+        }
+      }
+    },
+    "/modules/games": {
+      "get": {
+        "tags": [
+          "Modules"
+        ],
+        "summary": "Games contributed by enabled plugins",
+        "responses": {
+          "200": {
+            "description": "List of game names"
+          }
+        }
+      }
+    },
+    "/modules/features": {
+      "get": {
+        "tags": [
+          "Modules"
+        ],
+        "summary": "Features contributed by enabled plugins",
+        "responses": {
+          "200": {
+            "description": "List of feature names"
+          }
+        }
+      }
+    },
+    "/modules/settings-management": {
+      "get": {
+        "tags": [
+          "Modules"
+        ],
+        "summary": "Settings tiles contributed by enabled plugins",
+        "responses": {
+          "200": {
+            "description": "List of {name, icon, order, url}"
+          }
+        }
+      }
+    },
+    "/modules/navigation": {
+      "get": {
+        "tags": [
+          "Modules"
+        ],
+        "summary": "Navigation entries of running modules",
+        "responses": {
+          "200": {
+            "description": "Navigation entries with module"
+          }
+        }
+      }
+    },
+    "/modules/user-fields": {
+      "get": {
+        "tags": [
+          "Modules"
+        ],
+        "summary": "Additional user fields of running modules",
+        "responses": {
+          "200": {
+            "description": "User fields with module"
+          }
+        }
+      }
+    },
+    "/modules/windows": {
+      "get": {
+        "tags": [
+          "Modules"
+        ],
+        "summary": "Windows provided by plugins",
+        "responses": {
+          "200": {
+            "description": "List of {name, module, properties, elements}"
+          }
+        }
+      }
+    },
+    "/options": {
+      "get": {
+        "tags": [
+          "Options"
+        ],
+        "summary": "List all options",
+        "responses": {
+          "200": {
+            "description": "List of system options"
+          }
+        }
+      }
+    },
+    "/settings/maintenance": {
+      "get": {
+        "tags": [
+          "Options"
+        ],
+        "summary": "Get maintenance option",
+        "responses": {
+          "200": {
+            "description": "Maintenance settings"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Options"
+        ],
+        "summary": "Update maintenance option",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Maintenance settings updated"
+          }
+        }
+      }
+    },
+    "/design/login": {
+      "get": {
+        "tags": [
+          "Options"
+        ],
+        "summary": "Get login option",
+        "responses": {
+          "200": {
+            "description": "Login settings"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Options"
+        ],
+        "summary": "Update login design option",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Login design updated"
+          }
+        }
+      }
+    },
+    "/settings/whitelabel": {
+      "get": {
+        "tags": [
+          "Options"
+        ],
+        "summary": "Get whitelabel option",
+        "responses": {
+          "200": {
+            "description": "Whitelabel settings"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Options"
+        ],
+        "summary": "Update whitelabel option (requires feature_whitelabel in the active package)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Whitelabel settings updated"
+          },
+          "403": {
+            "description": "Feature not included in the active package"
+          }
+        }
+      }
+    },
+    "/security/backend": {
+      "get": {
+        "tags": [
+          "Security"
+        ],
+        "summary": "Get backend settings (API enabled, multi-session)",
+        "responses": {
+          "200": {
+            "description": "Backend settings"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Security"
+        ],
+        "summary": "Update backend settings",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "apiEnabled": {
+                    "type": "boolean"
+                  },
+                  "userSessions": {
+                    "type": "boolean"
                   }
                 }
               }
@@ -2500,15 +1361,204 @@
         },
         "responses": {
           "200": {
-            "description": "Category updated"
+            "description": "Backend settings updated"
+          }
+        }
+      }
+    },
+    "/settings/imprint": {
+      "get": {
+        "tags": [
+          "Options"
+        ],
+        "summary": "Get imprint option",
+        "responses": {
+          "200": {
+            "description": "Imprint settings"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Options"
+        ],
+        "summary": "Update imprint option",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Imprint updated"
+          }
+        }
+      }
+    },
+    "/settings/order": {
+      "get": {
+        "tags": [
+          "Options"
+        ],
+        "summary": "Get billing/order address option",
+        "responses": {
+          "200": {
+            "description": "Order address settings"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Options"
+        ],
+        "summary": "Update billing/order address option",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Order address updated"
           }
         }
       },
       "delete": {
         "tags": [
-          "Categories"
+          "Options"
         ],
-        "summary": "Delete category",
+        "summary": "Remove billing/order address (fall back to imprint)",
+        "responses": {
+          "200": {
+            "description": "Order address removed"
+          }
+        }
+      }
+    },
+    "/settings/domain": {
+      "get": {
+        "tags": [
+          "Options"
+        ],
+        "summary": "Get domain option",
+        "responses": {
+          "200": {
+            "description": "Domain settings"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Options"
+        ],
+        "summary": "Update domain option",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Domain settings updated"
+          }
+        }
+      }
+    },
+    "/webauthn/registration/options": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Get WebAuthn registration ceremony options for the current user",
+        "responses": {
+          "200": {
+            "description": "Registration options"
+          }
+        }
+      }
+    },
+    "/webauthn/registration/verify": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Verify a WebAuthn registration ceremony and store the new passkey",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "response": {
+                    "type": "object"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "response"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Passkey stored"
+          },
+          "400": {
+            "description": "Registration could not be verified"
+          }
+        }
+      }
+    },
+    "/webauthn/credentials/{userId}": {
+      "get": {
+        "tags": [
+          "WebAuthn"
+        ],
+        "summary": "List passkeys of a user",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "User ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Passkeys"
+          }
+        }
+      }
+    },
+    "/webauthn/credentials/{id}": {
+      "patch": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Rename one of the current user's passkeys",
         "parameters": [
           {
             "name": "id",
@@ -2521,17 +1571,12 @@
         ],
         "responses": {
           "200": {
-            "description": "Category deleted"
+            "description": "Passkey renamed"
+          },
+          "404": {
+            "description": "Passkey not found"
           }
-        }
-      }
-    },
-    "/auth/login": {
-      "post": {
-        "tags": [
-          "Authentication"
-        ],
-        "summary": "User login",
+        },
         "requestBody": {
           "required": true,
           "content": {
@@ -2539,16 +1584,79 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "username": {
-                    "type": "string"
-                  },
-                  "password": {
+                  "name": {
                     "type": "string"
                   }
                 },
                 "required": [
-                  "username",
-                  "password"
+                  "name"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Remove one of the current user's passkeys",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Passkey removed"
+          },
+          "404": {
+            "description": "Passkey not found"
+          }
+        }
+      }
+    },
+    "/webauthn/authentication/options": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Get WebAuthn authentication ceremony options (usernameless login)",
+        "responses": {
+          "200": {
+            "description": "Authentication options"
+          }
+        }
+      }
+    },
+    "/webauthn/authentication/verify": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Verify a WebAuthn authentication ceremony and log in",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "challengeId": {
+                    "type": "string"
+                  },
+                  "response": {
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "challengeId",
+                  "response"
                 ]
               }
             }
@@ -2559,47 +1667,481 @@
             "description": "Login successful"
           },
           "401": {
-            "description": "Invalid credentials"
+            "description": "Passkey login failed"
           }
         }
       }
     },
-    "/auth/logout": {
+    "/auth/reset-password": {
       "post": {
         "tags": [
           "Authentication"
         ],
-        "summary": "User logout",
+        "summary": "Request password reset (public - for users who forgot password)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "username": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "username"
+                ]
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
-            "description": "Logout successful"
+            "description": "Password reset email sent"
+          },
+          "404": {
+            "description": "User not found"
           }
         }
       }
     },
-    "/auth/session": {
+    "/auth/password-reset": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Request password reset via email (admin only)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "userId": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "userId"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Password reset email sent"
+          },
+          "404": {
+            "description": "User not found"
+          }
+        }
+      }
+    },
+    "/auth/password-reset/{token}": {
       "get": {
         "tags": [
           "Authentication"
         ],
-        "summary": "Get current session",
+        "summary": "Validate password reset token",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
-            "description": "Current session data"
+            "description": "Token is valid"
           },
-          "401": {
-            "description": "Not authenticated"
+          "400": {
+            "description": "Token invalid or expired"
           }
         }
-      }
-    },
-    "/auth/token": {
+      },
       "post": {
         "tags": [
           "Authentication"
         ],
-        "summary": "Create API token",
+        "summary": "Complete password reset with token",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "password": {
+                    "type": "string",
+                    "minLength": 8
+                  }
+                },
+                "required": [
+                  "password"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Password reset successful"
+          },
+          "400": {
+            "description": "Invalid or expired token"
+          }
+        }
+      }
+    },
+    "/plugins/{name}/settings": {
+      "get": {
+        "tags": [
+          "Plugins"
+        ],
+        "summary": "Get a plugin's own settings (System.Module.<name>.View)",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Plugin settings"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Plugins"
+        ],
+        "summary": "Save plugin settings",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Plugin name"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Saved settings"
+          },
+          "404": {
+            "description": "Plugin not found or without settings"
+          }
+        }
+      }
+    },
+    "/plugins/{name}/schema": {
+      "get": {
+        "tags": [
+          "Plugins"
+        ],
+        "summary": "Get a plugin's admin settings form schema (module.package \"settings\" field)",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Settings form schema (tab + fields), or null if the plugin defines none"
+          }
+        }
+      }
+    },
+    "/plugins/{name}/lists/{listKey}": {
+      "get": {
+        "tags": [
+          "Plugins"
+        ],
+        "summary": "Entries of a plugin list",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Plugin name"
+          },
+          {
+            "name": "listKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "List key, e.g. interactions"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Entries"
+          },
+          "404": {
+            "description": "Plugin or list not found"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Plugins"
+        ],
+        "summary": "Create an entry in a plugin list",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Plugin name"
+          },
+          {
+            "name": "listKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "List key"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Created entry"
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "404": {
+            "description": "Plugin or list not found"
+          }
+        }
+      }
+    },
+    "/plugins/{name}/lists/{listKey}/{id}": {
+      "put": {
+        "tags": [
+          "Plugins"
+        ],
+        "summary": "Update a row of a plugin's list-type settings tab (System.Module.<name>.Edit)",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "listKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Row updated"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Plugins"
+        ],
+        "summary": "Add a row to a plugin's list-type settings tab (System.Module.<name>.Edit)",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "listKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Row created"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Plugins"
+        ],
+        "summary": "Delete an entry of a plugin list",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Plugin name"
+          },
+          {
+            "name": "listKey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "List key"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Entry ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "{affected}"
+          },
+          "404": {
+            "description": "Plugin or list not found"
+          }
+        }
+      }
+    },
+    "/ranks": {
+      "get": {
+        "tags": [
+          "Ranks"
+        ],
+        "summary": "List all ranks (paginated)",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of ranks"
+          }
+        },
+        "description": "List of ranks. Access is granted to rank managers and maintenance settings managers."
+      },
+      "post": {
+        "tags": [
+          "Ranks"
+        ],
+        "summary": "Create new rank",
+        "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
@@ -2607,25 +2149,42 @@
                 "properties": {
                   "name": {
                     "type": "string"
+                  },
+                  "color": {
+                    "type": "string",
+                    "pattern": "^#[0-9A-F]{6}$"
+                  },
+                  "default": {
+                    "type": "boolean"
+                  },
+                  "permissions": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
                   }
-                }
+                },
+                "required": [
+                  "name",
+                  "color"
+                ]
               }
             }
           }
         },
         "responses": {
           "201": {
-            "description": "Token created"
+            "description": "Rank created"
           }
         }
       }
     },
-    "/auth/token/{id}": {
-      "delete": {
+    "/rank/{id}": {
+      "get": {
         "tags": [
-          "Authentication"
+          "Ranks"
         ],
-        "summary": "Revoke API token",
+        "summary": "Get rank by ID",
         "parameters": [
           {
             "name": "id",
@@ -2638,49 +2197,1901 @@
         ],
         "responses": {
           "200": {
-            "description": "Token revoked"
+            "description": "Rank details"
           },
           "404": {
-            "description": "Token not found"
+            "description": "Rank not found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Ranks"
+        ],
+        "summary": "Update rank",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "color": {
+                    "type": "string",
+                    "pattern": "^#[0-9A-F]{6}$"
+                  },
+                  "default": {
+                    "type": "boolean"
+                  },
+                  "permissions": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Rank updated"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Ranks"
+        ],
+        "summary": "Delete rank",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Rank deleted"
           }
         }
       }
     },
-    "/analytics": {
+    "/rooms/status": {
       "get": {
         "tags": [
-          "Analytics"
+          "Rooms"
         ],
-        "summary": "Get complete analytics data (today, week, month, current, graph)",
+        "summary": "Get online status for all rooms",
         "responses": {
           "200": {
-            "description": "Complete analytics data with comparisons"
+            "description": "List of rooms with online status"
           }
         }
       }
     },
-    "/analytics/visitors": {
+    "/rooms": {
       "get": {
         "tags": [
-          "Analytics"
+          "Rooms"
         ],
-        "summary": "Get visitor statistics (month, week)",
+        "summary": "List all rooms",
         "responses": {
           "200": {
-            "description": "Visitor statistics"
+            "description": "List of rooms"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Rooms"
+        ],
+        "summary": "Create new room",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "topic": {
+                    "type": "string"
+                  },
+                  "category": {
+                    "type": "integer"
+                  },
+                  "style": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Room created"
           }
         }
       }
     },
-    "/analytics/live": {
+    "/room/{id}": {
       "get": {
         "tags": [
-          "Analytics"
+          "Rooms"
         ],
-        "summary": "Get live visitor count (last 30 minutes)",
+        "summary": "Get room by ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
         "responses": {
           "200": {
-            "description": "Live visitor count"
+            "description": "Room details"
+          },
+          "404": {
+            "description": "Room not found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Rooms"
+        ],
+        "summary": "Update room",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "topic": {
+                    "type": "string"
+                  },
+                  "category": {
+                    "type": "integer"
+                  },
+                  "style": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Room updated"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Rooms"
+        ],
+        "summary": "Delete room",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Room deleted"
+          }
+        }
+      }
+    },
+    "/security/api/tokens": {
+      "get": {
+        "tags": [
+          "Security"
+        ],
+        "summary": "List all API tokens",
+        "responses": {
+          "200": {
+            "description": "List of API tokens"
+          }
+        }
+      }
+    },
+    "/security/api/whitelist": {
+      "get": {
+        "tags": [
+          "Security"
+        ],
+        "summary": "Get API whitelist",
+        "responses": {
+          "200": {
+            "description": "API whitelist configuration"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Security"
+        ],
+        "summary": "Add IP to whitelist",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ip": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "IP added to whitelist"
+          }
+        }
+      }
+    },
+    "/security/api/whitelist/{id}": {
+      "delete": {
+        "tags": [
+          "Security"
+        ],
+        "summary": "Remove IP from whitelist",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "IP removed from whitelist"
+          }
+        }
+      }
+    },
+    "/security/audit": {
+      "get": {
+        "tags": [
+          "Security"
+        ],
+        "summary": "Get security audit log",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Security audit entries"
+          }
+        }
+      }
+    },
+    "/server/logs": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "List audit logs (paginated)",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of audit logs"
+          }
+        }
+      }
+    },
+    "/server/logs/{date}": {
+      "get": {
+        "tags": [
+          "Server"
+        ],
+        "summary": "Log entries of one day",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Date YYYY-MM-DD"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "{log: [{time, type, destination, message}], stats, files}"
+          },
+          "404": {
+            "description": "No log for this day"
+          }
+        }
+      }
+    },
+    "/server/logs/{date}/download": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Download the raw log file for a specific date",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "example": "2026-05-23"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Raw log file",
+            "content": {
+              "text/plain": {}
+            }
+          },
+          "400": {
+            "description": "Invalid date format"
+          },
+          "404": {
+            "description": "Log file not found"
+          }
+        }
+      }
+    },
+    "/server/storage": {
+      "get": {
+        "tags": [
+          "Server"
+        ],
+        "summary": "Used storage of the system",
+        "responses": {
+          "200": {
+            "description": "{directory, database} in bytes"
+          }
+        }
+      }
+    },
+    "/server/version": {
+      "get": {
+        "tags": [
+          "Server"
+        ],
+        "summary": "Version of the chat server",
+        "responses": {
+          "200": {
+            "description": "{version, commit}"
+          }
+        }
+      }
+    },
+    "/smileys": {
+      "get": {
+        "tags": [
+          "Smileys"
+        ],
+        "summary": "List all smileys (paginated)",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of smileys"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Smileys"
+        ],
+        "summary": "Create new smiley",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "syntax": {
+                    "type": "string"
+                  },
+                  "file": {
+                    "type": "string"
+                  },
+                  "description": "{type: string}"
+                },
+                "required": [
+                  "name",
+                  "syntax",
+                  "file"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Smiley created"
+          }
+        }
+      }
+    },
+    "/smileys/settings": {
+      "get": {
+        "tags": [
+          "Smileys"
+        ],
+        "summary": "Get smiley settings",
+        "responses": {
+          "200": {
+            "description": "Smiley settings"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Smileys"
+        ],
+        "summary": "Update smiley settings",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "emoji": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "emoji"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Settings updated"
+          }
+        }
+      }
+    },
+    "/smiley/{id}": {
+      "get": {
+        "tags": [
+          "Smileys"
+        ],
+        "summary": "Get smiley by ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Smiley details"
+          },
+          "404": {
+            "description": "Smiley not found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Smileys"
+        ],
+        "summary": "Update smiley",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "syntax": {
+                    "type": "string"
+                  },
+                  "file": {
+                    "type": "string"
+                  },
+                  "description": "{type: string}"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Smiley updated"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Smileys"
+        ],
+        "summary": "Delete smiley",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Smiley deleted"
+          }
+        }
+      }
+    },
+    "/styles": {
+      "get": {
+        "tags": [
+          "Styles"
+        ],
+        "summary": "List all styles (paginated)",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of styles"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Styles"
+        ],
+        "summary": "Create new style",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "color": {
+                    "type": "string",
+                    "pattern": "^#[0-9A-F]{6}$"
+                  }
+                },
+                "required": [
+                  "name",
+                  "color"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Style created"
+          }
+        }
+      }
+    },
+    "/style/{id}": {
+      "get": {
+        "tags": [
+          "Styles"
+        ],
+        "summary": "Get style by ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Style details"
+          },
+          "404": {
+            "description": "Style not found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Styles"
+        ],
+        "summary": "Update style",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "color": {
+                    "type": "string",
+                    "pattern": "^#[0-9A-F]{6}$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Style updated"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Styles"
+        ],
+        "summary": "Delete style",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Style deleted"
+          }
+        }
+      }
+    },
+    "/tickets": {
+      "get": {
+        "tags": [
+          "Support Tickets"
+        ],
+        "summary": "List all support tickets (paginated)",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of support tickets"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Support"
+        ],
+        "summary": "Create a support ticket",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "category": {
+                    "type": "integer"
+                  },
+                  "priority": {
+                    "type": "string",
+                    "enum": [
+                      "LOW",
+                      "NORMAL",
+                      "HIGH"
+                    ]
+                  },
+                  "subject": {
+                    "type": "string",
+                    "maxLength": 255
+                  },
+                  "content": {
+                    "type": "string",
+                    "maxLength": 10000
+                  }
+                },
+                "required": [
+                  "category",
+                  "priority",
+                  "subject",
+                  "content"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "{id}"
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "409": {
+            "description": "Ticket with this subject already exists"
+          }
+        }
+      }
+    },
+    "/ticket/{id}": {
+      "get": {
+        "tags": [
+          "Support"
+        ],
+        "summary": "Get a support ticket with replies",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Ticket ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "{ticket: {..., supporter}, replies}"
+          },
+          "404": {
+            "description": "Ticket not found"
+          }
+        }
+      }
+    },
+    "/ticket/{id}/reply": {
+      "post": {
+        "tags": [
+          "Support"
+        ],
+        "summary": "Reply to a ticket",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Ticket ID"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "content": {
+                    "type": "string",
+                    "maxLength": 10000
+                  }
+                },
+                "required": [
+                  "content"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "{success: true}"
+          },
+          "400": {
+            "description": "Empty reply or ticket closed"
+          },
+          "404": {
+            "description": "Ticket not found"
+          },
+          "409": {
+            "description": "Ticket already closed"
+          }
+        }
+      }
+    },
+    "/ticket/{id}/close": {
+      "post": {
+        "tags": [
+          "Support"
+        ],
+        "summary": "Close a ticket",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Ticket ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "{success: true}"
+          },
+          "404": {
+            "description": "Ticket not found"
+          },
+          "409": {
+            "description": "Ticket already closed"
+          }
+        }
+      }
+    },
+    "/support/categories": {
+      "get": {
+        "tags": [
+          "Support"
+        ],
+        "summary": "List ticket categories",
+        "responses": {
+          "200": {
+            "description": "List of {id, value}"
+          }
+        }
+      }
+    },
+    "/admin/ticket/create": {
+      "post": {
+        "tags": [
+          "Support"
+        ],
+        "summary": "Create a support ticket (path used by the administration)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "category": {
+                    "type": "integer"
+                  },
+                  "priority": {
+                    "type": "string"
+                  },
+                  "subject": {
+                    "type": "string"
+                  },
+                  "content": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "category",
+                  "priority",
+                  "subject",
+                  "content"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "{id}"
+          },
+          "400": {
+            "description": "Validation failed"
+          },
+          "409": {
+            "description": "Ticket with this subject already exists"
+          }
+        }
+      }
+    },
+    "/faq": {
+      "get": {
+        "tags": [
+          "Support FAQ"
+        ],
+        "summary": "Get all FAQ entries or filter by name",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of FAQ entries or single FAQ entry"
+          }
+        }
+      }
+    },
+    "/changelog": {
+      "get": {
+        "tags": [
+          "Support Changelog"
+        ],
+        "summary": "Get changelog entries (paginated)",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Changelog entries"
+          }
+        }
+      }
+    },
+    "/system": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Get system configuration",
+        "responses": {
+          "200": {
+            "description": "System settings"
+          }
+        }
+      }
+    },
+    "/system/permissions": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Get all available permissions",
+        "description": "Returns a list of all system permissions with their metadata",
+        "responses": {
+          "200": {
+            "description": "List of permissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer",
+                        "description": "Permission ID"
+                      },
+                      "name": {
+                        "type": "string",
+                        "description": "Permission identifier (e.g., System.Administration.Prepaid.Options)"
+                      },
+                      "description": {
+                        "type": "string",
+                        "description": "Human-readable description"
+                      },
+                      "color": {
+                        "type": "string",
+                        "description": "Color identifier for UI display"
+                      },
+                      "icon": {
+                        "type": "string",
+                        "description": "Icon identifier for UI display"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        }
+      }
+    },
+    "/server": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Get server status",
+        "responses": {
+          "200": {
+            "description": "Server status information",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "online": {
+                      "type": "boolean"
+                    },
+                    "pid": {
+                      "type": "string"
+                    },
+                    "cpu": {
+                      "type": "number"
+                    },
+                    "ram": {
+                      "type": "number"
+                    },
+                    "uptime": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "status": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/server/start": {
+      "post": {
+        "tags": [
+          "Server"
+        ],
+        "summary": "Start the chat server",
+        "responses": {
+          "200": {
+            "description": "{success: true}"
+          },
+          "409": {
+            "description": "Action already in progress"
+          },
+          "503": {
+            "description": "Chat server could not be started"
+          }
+        }
+      }
+    },
+    "/server/stop": {
+      "post": {
+        "tags": [
+          "Server"
+        ],
+        "summary": "Stop the chat server (stays stopped until started again; the API keeps running)",
+        "responses": {
+          "200": {
+            "description": "{success: true}"
+          },
+          "503": {
+            "description": "Chat server could not be stopped"
+          }
+        }
+      }
+    },
+    "/server/restart": {
+      "post": {
+        "tags": [
+          "Server"
+        ],
+        "summary": "Restart the chat server (new container with the current image)",
+        "responses": {
+          "200": {
+            "description": "{success: true}"
+          },
+          "503": {
+            "description": "Chat server could not be restarted"
+          }
+        }
+      }
+    },
+    "/server/reload": {
+      "post": {
+        "tags": [
+          "Server"
+        ],
+        "summary": "Reload rooms, ranks, modules and settings without restart",
+        "responses": {
+          "200": {
+            "description": "{success: true}"
+          }
+        }
+      }
+    },
+    "/server/log/{date}": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Get logs for specific date",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "example": "2026-05-23"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Logs for the specified date"
+          },
+          "400": {
+            "description": "Invalid date format"
+          }
+        }
+      }
+    },
+    "/uploads": {
+      "get": {
+        "tags": [
+          "Uploads"
+        ],
+        "summary": "List all upload categories with counts and total size",
+        "responses": {
+          "200": {
+            "description": "Categories with statistics"
+          },
+          "403": {
+            "description": "Permission denied"
+          }
+        }
+      }
+    },
+    "/uploads/{category}": {
+      "get": {
+        "tags": [
+          "Uploads"
+        ],
+        "summary": "List uploaded images for a category",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of uploaded images"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Category not found"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Uploads"
+        ],
+        "summary": "Upload an image for a category",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Image uploaded successfully"
+          },
+          "400": {
+            "description": "Invalid file or category"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Category not found"
+          }
+        }
+      }
+    },
+    "/uploads/{category}/predefined": {
+      "get": {
+        "tags": [
+          "Uploads"
+        ],
+        "summary": "List predefined images for a category",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of predefined images"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Category not found"
+          }
+        }
+      }
+    },
+    "/uploads/{category}/{filename}": {
+      "delete": {
+        "tags": [
+          "Uploads"
+        ],
+        "summary": "Delete an uploaded image",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filename",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Image deleted successfully"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Category or file not found"
+          }
+        }
+      }
+    },
+    "/uploads/{category}/{filename}/usage": {
+      "get": {
+        "tags": [
+          "Uploads"
+        ],
+        "summary": "List where an uploaded image is referenced",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filename",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of references"
+          },
+          "403": {
+            "description": "Permission denied"
+          }
+        }
+      }
+    },
+    "/uploads/{category}/{filename}/move": {
+      "post": {
+        "tags": [
+          "Uploads"
+        ],
+        "summary": "Move an uploaded image to another category",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filename",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "target": {
+                    "type": "string"
+                  },
+                  "force": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Moved"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "409": {
+            "description": "File is still in use"
+          }
+        }
+      }
+    },
+    "/users": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "List all users (paginated)",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of users"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Create new user",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "username": {
+                    "type": "string",
+                    "maxLength": 255
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "rank": {
+                    "type": "integer"
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 8
+                  },
+                  "permissions": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "username",
+                  "email",
+                  "rank"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "User created"
+          }
+        }
+      }
+    },
+    "/user/{id}": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Get user by ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "User details"
+          },
+          "404": {
+            "description": "User not found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Update user",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "username": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  },
+                  "rank": {
+                    "type": "integer"
+                  },
+                  "permissions": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "User updated"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Delete user",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "User deleted"
+          },
+          "403": {
+            "description": "Cannot delete owner account"
+          }
+        }
+      }
+    },
+    "/windows": {
+      "get": {
+        "tags": [
+          "Windows"
+        ],
+        "summary": "List all windows (paginated)",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of windows"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Windows"
+        ],
+        "summary": "Create new window",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "properties": {
+                    "type": "object"
+                  },
+                  "elements": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    }
+                  }
+                },
+                "required": [
+                  "name",
+                  "properties",
+                  "elements"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Window created"
+          }
+        }
+      }
+    },
+    "/window/{id}": {
+      "get": {
+        "tags": [
+          "Windows"
+        ],
+        "summary": "Get window by ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Window details"
+          },
+          "404": {
+            "description": "Window not found"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Windows"
+        ],
+        "summary": "Update window",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "properties": {
+                    "type": "object"
+                  },
+                  "elements": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Window updated"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Windows"
+        ],
+        "summary": "Delete window",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Window deleted"
           }
         }
       }
