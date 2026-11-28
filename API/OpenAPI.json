@@ -364,7 +364,9 @@
                       "PAYPAL"
                     ]
                   },
-                  "description": "{type: string}"
+                  "description": {
+                    "type": "string"
+                  }
                 },
                 "required": [
                   "amount",
@@ -707,7 +709,9 @@
                       "NO"
                     ]
                   },
-                  "description": "{type: string}"
+                  "description": {
+                    "type": "string"
+                  }
                 },
                 "required": [
                   "name"
@@ -782,7 +786,9 @@
                       "NO"
                     ]
                   },
-                  "description": "{type: string}"
+                  "description": {
+                    "type": "string"
+                  }
                 }
               }
             }
@@ -2003,58 +2009,19 @@
             }
           }
         ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Row updated"
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object"
-              }
-            }
-          }
-        }
-      },
-      "post": {
-        "tags": [
-          "Plugins"
-        ],
-        "summary": "Add a row to a plugin's list-type settings tab (System.Module.<name>.Edit)",
-        "parameters": [
-          {
-            "name": "name",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "listKey",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Row created"
           }
         }
       },
@@ -2702,7 +2669,9 @@
                   "file": {
                     "type": "string"
                   },
-                  "description": "{type: string}"
+                  "description": {
+                    "type": "string"
+                  }
                 },
                 "required": [
                   "name",
@@ -2817,7 +2786,9 @@
                   "file": {
                     "type": "string"
                   },
-                  "description": "{type: string}"
+                  "description": {
+                    "type": "string"
+                  }
                 }
               }
             }
