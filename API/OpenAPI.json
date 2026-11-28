@@ -2,7 +2,7 @@
   "openapi": "3.0.0",
   "info": {
     "title": "Mein Chatserver - API",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "description": "Moderne REST API für das Chat-System Mein Chatserver. Vollständige Verwaltung von Benutzern, Räumen, Tickets, Authentifizierung und Systemkonfiguration mit Bearer Token Authentication."
   },
   "servers": [
