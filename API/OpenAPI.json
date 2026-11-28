@@ -16,9 +16,7 @@
           "default": "mein-chatserver.de",
           "enum": [
             "mein-chatserver.de",
-            "chathoster.de",
-            "messangers.de",
-            "messenging.de"
+            "chathoster.de"
           ]
         }
       }
