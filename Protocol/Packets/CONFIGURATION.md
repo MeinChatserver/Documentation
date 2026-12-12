@@ -1,22 +1,28 @@
 # Packet: `CONFIGURATION`
-Dieses Paket wird nach einem [`HANDSHAKE`](HANDSHAKE.md) automatisch an den Clienten gesendet.
+Dieses Paket wird nach einem `HANDSHAKE` automatisch an den Clienten gesendet. Alle Angaben stehen im `data`-Knoten.
 
 ```json
 {
   "operation": "CONFIGURATION",
   "data": {
-    "id": "b20d4372-df8c-4558-96bd-b7489aae2a08",
-    "nonce": <binary>,
+    "id": "ad54d883-d0fc-4cdd-b123-1d9ef70f5455",
+    "nonce": "<hex, 64 Zeichen>",
     "suggestion": "Flirt",
-    "style" : {
-      "background" : "#3C559A",
-      "foreground" : "#FFFFFF",
-      "backgroundList" : "#696969",
-      "foregroundList" : "#C2C2C2",
-      "backgroundImage" : "/Client/backgrounds/style_1.png"
+    "style": {
+      "background": "#094F90",
+      "backgroundImage": "/Assets/Login/style_1.png",
+      "backgroundList": "#00093D",
+      "foreground": "#FFFFFF",
+      "foregroundList": "#FFFFFF",
+      "theme": "Gradient"
     }
   }
 }
 ```
 
-Seit Build [`#85a1b72`](https://github.com/MeinChatserver/Server/commit/85a1b723a29c509879a4dc2d6e29e9d58b345702) wird nun auch `style` mitgeliefert, sodass andere (exteren) Clienten den Login-Style nutzen können.
+| Feld         | Beschreibung                                                                                          |
+|--------------|-------------------------------------------------------------------------------------------------------|
+| `id`         | ID der Verbindung                                                                                     |
+| `nonce`      | Zufallswert (32 Bytes, hex) für das Login. Jeder `LOGIN`-Versuch verbraucht ihn, siehe [`LOGIN`](LOGIN.md) |
+| `suggestion` | vorgeschlagener Chatraum (Raumname), oder `null`                                                      |
+| `style`      | Aussehen der Login-Seite                                                                              |
