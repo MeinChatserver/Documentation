@@ -6,6 +6,7 @@ Dieses Paket wird nach einem [`HANDSHAKE`](HANDSHAKE.md) automatisch an den Clie
   "operation": "CONFIGURATION",
   "data": {
     "id": "b20d4372-df8c-4558-96bd-b7489aae2a08",
+    "nonce": <binary>,
     "suggestion": "Flirt",
     "style" : {
       "background" : "#3C559A",
