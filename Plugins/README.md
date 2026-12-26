@@ -7,7 +7,7 @@ Plugins (in der Verwaltung „Zusatzoptionen“) erweitern ein Chatsystem um wei
 | [Butler](Butler/README.md) | Butler, der auf Nachrichten antwortet | je Raum | Einstellungen, Interaktionen |
 | [Currency](Currency/README.md) | Eigene Chat-Währung (in Vorbereitung) | – | – |
 | [GameMafia](GameMafia/README.md) | Textbasiertes Mafia-Spiel | je Raum | – |
-| [Moderation](Moderation/README.md) | Raum-Moderatoren und Raum-Leitung mit Sperren, Stillstellen und Kommentaren | in allen Räumen | Einstellungen, Leitung und Moderatoren |
+| [Moderation](Moderation/README.md) | Chatroom-Moderatoren und Chatroom-Leitung mit Sperren, Stillstellen und Kommentaren | in allen Räumen | Einstellungen, Leitung und Moderatoren |
 | [Pictures](Pictures/README.md) | Profilbilder und Kommentare | in allen Räumen, je Raum abschaltbar | Einstellungen, Profilbild, Kommentare |
 | [Snow](Snow/README.md) | Schnee-Effekt im Chatraum | je Raum | – |
 
